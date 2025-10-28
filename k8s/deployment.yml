@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: romeiro-app-deployment
+spec:
+  replicas: 2 # Vamos começar com 2 instâncias (pods) da nossa aplicação
+  selector:
+    matchLabels:
+      app: romeiro-app # Este seletor conecta o Deployment aos Pods
+  template:
+    metadata:
+      labels:
+        app: romeiro-app # O rótulo que identifica nossos Pods
+    spec:
+      containers:
+      - name: romeiro-app-container
+        image: romeiro-app:latest # O nome e tag da imagem que construímos
+        imagePullPolicy: IfNotPresent # Importante para usar imagens locais que carregamos
+        ports:
+        - containerPort: 8080 # A porta que a aplicação expõe dentro do contêiner
+

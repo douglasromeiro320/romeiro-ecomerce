@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  # Serviço da sua Aplicação
+  app:
+    build: . # Constrói a imagem usando o Dockerfile no diretório atual
+    container_name: romeiro-app
+    ports:
+      - "8080:8080"
